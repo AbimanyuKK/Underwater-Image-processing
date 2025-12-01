@@ -1,2 +1,4 @@
 # Underwater-Image-processing
 Enhanced Processing model with a novel CNN-based Learned Prior. Replaces static averaging with adaptive deep learning for superior underwater colour correction and detail recovery.
+
+The most significant challenge was integrating the convolutional LearnedPriorNet to replace the static statistical average without destabilizing the main restoration engine. Initially, the dynamic output of the convolution layers caused instability within the cross-attention modules, as the network tended to overfit to local spatial artifacts rather than capturing global illumination. To resolve this, we engineered an AdaptiveAvgPool2d bottleneck layer that strictly compresses the learned features into a 1X1 latent vector. This constraint forced the network to learn a global context similar to the original mean, but with the adaptability required for complex images.
